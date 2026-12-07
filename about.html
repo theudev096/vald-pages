@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vald — details and architecture</title>
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Vald</a>
+  <nav aria-label="Main">
+    <a href="#safety">Safety</a><a href="#architecture">Architecture</a><a href="#models">Model</a><a href="#huawei">Huawei Cloud</a>
+    <a class="pill" href="index.html">Replay</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section id="safety"><div class="wrap">
+  <div class="intro">
+    <div><h2>The model proposes. The rules decide.</h2>
+    <p class="sub">Every action is classified by a fixed risk policy before it runs. The language model can never authorize anything, and every effect is checked on the screen afterwards.</p></div>
+    <div class="stagebg small"><img src="img/char2.webp" alt="" width="600" height="745"></div>
+  </div>
+  <ul class="risks">
+    <li><span class="r r0">R0</span><h3>Runs directly</h3><p>Navigation only: going back, scrolling, opening an app. Nothing is changed.</p></li>
+    <li><span class="r r1">R1</span><h3>Asks first</h3><p>Typing, sending, toggling. Vald asks an exact question and waits for a spoken yes.</p></li>
+    <li><span class="r r2">R2</span><h3>Refused</h3><p>Payments, deleting data, calls to unknown numbers. Screens with password fields never reach the model.</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="architecture"><div class="wrap">
+  <h2>Where a request goes</h2>
+  <p class="sub">Every request takes the same path, and nothing touches the screen before the Guard hears your yes. Animated for illustration; the confidence values are examples. The language model is called only when nothing simpler solves the request.</p>
+  <div class="flow" id="flow" role="img" aria-label="Request path: the Gemma E2B planner decides, the Laya decision layer checks the choice, the Guard asks for a spoken yes, the kernel observes the screen, acts and verifies the effect, then Vald answers by voice.">
+    <div class="fb planner" data-s="planner"><b>Gemma E2B · Planner</b><span id="fPlan">waiting for a request</span></div>
+    <i class="wire" data-w="planner"></i>
+    <div class="fb laya" data-s="laya"><b>Laya · decision layer</b>
+      <div class="lr"><span>which element</span><span class="fbar"><i id="lb1"></i></span><em id="lv1">—</em></div>
+      <div class="lr"><span>agrees with Gemma</span><span class="fbar"><i id="lb2"></i></span><em id="lv2">—</em></div>
+      <div class="lr"><span>go on or ask</span><span class="fbar"><i id="lb3"></i></span><em id="lv3">—</em></div>
+      <p class="ln"><span>sure → acts</span><span>doubt → asks you</span></p>
+    </div>
+    <i class="wire" data-w="laya"></i>
+    <div class="fb guard" data-s="guard"><b>Guard · always on</b><span id="fGuard">asks for your yes before any action</span></div>
+    <i class="wire" data-w="guard"></i>
+    <p class="flab">runs on the phone · <b>Kernel</b></p>
+    <div class="tres">
+      <div class="fb kern" data-s="observe"><b>Observe</b><small>accessibility</small><span class="fbar"><i></i></span><span>reads the screen</span><span class="st">○ idle</span></div>
+      <div class="fb kern" data-s="execute"><b>Execute</b><small>kernel</small><span class="fbar"><i></i></span><span>taps and types</span><span class="st">○ idle</span></div>
+      <div class="fb kern" data-s="verify"><b>Verify</b><small>effect</small><span class="fbar"><i></i></span><span>did the screen change?</span><span class="st">○ idle</span></div>
+    </div>
+    <i class="wire" data-w="verify"></i>
+    <div class="fb voice" data-s="voice"><b>Back to the voice · Vald</b><span id="fVoice">says the result and confirms</span></div>
+  </div>
+  <h3 class="hwh">Huawei Cloud around it</h3>
+  <p class="sub">The agent stays on the phone. Huawei Cloud builds, trains, stores and serves around it.</p>
+  <div class="hw" id="hw" role="img" aria-label="Huawei Cloud in the middle with CodeArts, OBS, ModelArts, ModelArts Studio, Redis cache and ECS. Below it, a privacy boundary, and under that the Android phone with on-device models, vision and control, and the accessibility kernel. Models and plan templates flow down to the phone. Speech and screen text never flow up.">
+  <div class="cloud"><b class="cname">Huawei Cloud</b>
+    <div class="svc">
+      <div class="hws" data-h="codearts" data-d="1"><b>CodeArts</b><span>Build and deploy</span><em class="t-plan">Planned</em></div>
+      <div class="hws" data-h="obs" data-d="1"><b>OBS</b><span>Signed model files</span><em class="t-plan">Planned</em></div>
+      <div class="hws" data-h="modelarts"><b>ModelArts</b><span>Model fine-tuning</span><em class="t-plan">Planned</em></div>
+      <div class="hws" data-h="maas"><b>ModelArts Studio</b><span>Models on demand (MaaS)</span><em class="t-plan">Planned</em></div>
+      <div class="hws" data-h="redis" data-d="1"><b>DCS (Redis)</b><span>Plan template cache</span><em class="t-plan">Planned</em></div>
+      <div class="hws" data-h="ecs"><b>ECS</b><span>Vald Cloud API and this page</span><em class="t-live">In use</em></div>
+    </div>
+  </div>
+  <div class="hwx">
+    <div class="lane down" id="laneDown"><i></i><span>Signed models, plan templates, app builds</span></div>
+    <div class="gate"><span>Privacy boundary</span></div>
+    <div class="lane up"><i></i><span>Speech and screen text: nothing goes up</span></div>
+  </div>
+  <div class="hwphone"><b>Android · on device</b>
+    <ul><li>On-device models</li><li>Vision and control</li><li>Accessibility kernel</li></ul>
+  </div>
+</div>
+<p class="hwnote" id="hwNote" aria-live="off">The phone works on its own. Only the dashed links reach Huawei Cloud.</p>
+</div></section>
+
+<section id="models"><div class="wrap">
+  <h2>Small, specialized, fast.</h2>
+  <p class="sub">80 recorded single-step agent cases. We specialize a small model that runs on the phone, so there is no per-request token cost.</p>
+  <div class="bars" id="bars" aria-label="Model comparison on 80 cases"></div>
+</div></section>
+
+<section class="band" id="huawei"><div class="wrap">
+  <h2>How Huawei Cloud is used.</h2>
+  <p class="sub">The agent stays on the phone. Huawei Cloud is the development platform and the cloud side of Vald.</p>
+  <div class="table">
+  <table>
+    <thead><tr><th scope="col">Service</th><th scope="col">Role in Vald</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ECS</th><td>Hosts the Vald Cloud API and this demo page.</td><td><span class="tag t-live">In use</span></td></tr>
+      <tr><th scope="row">CodeArts Agent + Skills</th><td>Requirements, code, build, troubleshooting and deployment from the coding agent.</td><td><span class="tag t-plan">Planned</span></td></tr>
+      <tr><th scope="row">OBS</th><td>Signed on-device model files and the model catalog. The app already downloads and verifies signed models.</td><td><span class="tag t-plan">Planned</span></td></tr>
+      <tr><th scope="row">ModelArts and MaaS</th><td>Fine-tuning the on-device model with QLoRA, and larger models for synthetic training data.</td><td><span class="tag t-plan">Planned</span></td></tr>
+      <tr><th scope="row">DCS (Redis)</th><td>Cache of the most requested plan templates, and rate limiting.</td><td><span class="tag t-plan">Planned</span></td></tr>
+      <tr><th scope="row">RDS</th><td>Shared library of anonymized plan templates and evaluation results.</td><td><span class="tag t-plan">Planned</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Privacy.</strong> No screen text, speech or personal data is stored. The form and call in the demo are fictional.</p>
+  <p><a href="index.html">Replay</a></p>
+</div></footer>
+
+<script>
+(function(){
+var MODELS=[["Gemma 4 E2B · GGUF, phone GPU (ours)",54,"",1],["Gemma 4 E2B · LiteRT",51,""],["LFM3-Omni-2B",37,""],["openPangu-Embedded-1B",17,""]];
+var bars=document.getElementById("bars");
+MODELS.forEach(function(m){var d=document.createElement("div");d.className="bar"+(m[3]?" us":"");d.innerHTML='<span>'+m[0]+'</span><span class="track"><span class="fill" data-w="'+(m[1]/80*100)+'"></span></span><span class="val">'+m[1]+'/80'+'</span>';bars.appendChild(d)});
+function grow(){[].forEach.call(document.querySelectorAll(".fill"),function(f){f.style.width=f.getAttribute("data-w")+"%"})}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){grow();io.disconnect()}});io.observe(bars)}else grow();
+})();
+</script>
+<script src="flow.js"></script>
+</body>
+</html>

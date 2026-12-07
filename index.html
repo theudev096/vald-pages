@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vald — your phone, by voice</title>
+<meta name="description" content="Vald is a voice agent that operates an Android phone for blind people. It describes, asks, and acts only after a spoken yes.">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Vald</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="about.html">Details</a>
+    
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Your phone, by voice. It asks before it acts.</h1>
+    <p class="lead">Vald is a voice agent for blind people. Say what you need, and it uses the phone for you: it describes, asks, and only acts after your spoken yes.</p>
+    <div class="row"><a class="pill" href="#how">How it works</a><a class="pill light" href="about.html">Details and architecture</a></div>
+    <div class="tabs" role="tablist" aria-label="Demo task" id="tabs"></div>
+    <p class="stage" id="stage" aria-live="polite"></p>
+    <div class="ctl"><button id="play" type="button" aria-pressed="false">Pause</button></div>
+  </div>
+  <div class="panel" id="demo">
+    <div class="bubbles" aria-live="off">
+      <p class="bub you" id="bubYou" hidden><b>You</b><span id="txtYou"></span></p>
+      <p class="bub vald" id="bubVald" hidden><b>Vald</b><span id="txtVald"></span></p>
+    </div>
+    <div class="pic">
+      <img class="char" id="charImg" src="img/char1.webp" alt="" width="600" height="745">
+      <div class="phone"><video id="clip" muted loop playsinline preload="metadata" aria-label="Screen recording of Vald operating a real Android phone"></video></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Recorded on a real Android phone. Speech and models run on the device.</p>
+  <ol class="steps">
+    <li><span class="n" aria-hidden="true">1</span><h3>It listens and looks</h3><p>It understands the request and reads the screen, so the person does not need to see it.</p></li>
+    <li><span class="n" aria-hidden="true">2</span><h3>It asks first</h3><p>Before typing, sending or submitting, it asks an exact question and waits for a spoken yes.</p></li>
+    <li><span class="n" aria-hidden="true">3</span><h3>It checks, then tells you</h3><p>It confirms on the screen that the action worked, then says the result out loud.</p></li>
+  </ol>
+</div></section>
+
+<section id="people"><div class="wrap">
+  <h2>Made for people who cannot see the screen</h2>
+  <p class="sub">Every task in the demo is spoken by someone who does not use the display.</p>
+  <ul class="doodles"><li><div class="stagebg"><img src="img/char1.webp" alt="" width="600" height="745" loading="lazy"></div><h3>Search and summarize</h3><p class="said">“Search for Huawei ICT Competition in Chrome.”</p><p>Vald types it after a spoken yes, then reads the page back.</p></li><li><div class="stagebg"><img src="img/char2.webp" alt="" width="600" height="745" loading="lazy"></div><h3>Answer a call</h3><p class="said">“Okay, I will answer.”</p><p>Vald says who is ringing. A double tap answers, holding hangs up.</p></li><li><div class="stagebg"><img src="img/char3.webp" alt="" width="600" height="745" loading="lazy"></div><h3>Fill in a form</h3><p class="said">“Fill in the form.”</p><p>Vald reads each field and reads it all back before Submit.</p></li></ul>
+</div></section>
+
+<section id="numbers"><div class="wrap">
+  <h2>Measured on a real phone</h2>
+  <p class="sub">From our automated test harness.</p>
+  <ul class="proof">
+    <li><strong>No risky action without a yes</strong><span>Not one in the latest regression.</span></li>
+    <li><strong>0.4 s by shortcut</strong><span>To open a system screen, instead of 15 to 40 seconds for the open agent.</span></li>
+    <li><strong>On the device</strong><span>Speech and models run on the phone, so no voice or screen text leaves it.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="watch" hidden><div class="wrap">
+  <h2>Three tasks, one real phone</h2>
+  <p class="sub">Waiting time is trimmed. The incoming call is simulated by a test screen.</p>
+  <video id="demoVideo" controls preload="none" playsinline></video>
+</div></section>
+<section class="band closing"><div class="wrap">
+  <div><h2>Say it. Vald does it.</h2><p class="sub">Any app, no root, and nothing happens without your yes.</p><div class="row"><a class="pill" href="#top">Watch it work</a><a class="pill light" href="about.html">Read the details</a></div></div>
+  <div class="stagebg small"><img src="img/char3.webp" alt="" width="600" height="745" loading="lazy"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Privacy.</strong> This page shows only the structure of recorded test tasks. No screen text, speech or personal data is stored. The form and call in the demo are fictional.</p>
+  <p><a href="about.html">Details</a></p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var CUES={"t1":[["you","Search for Huawei ICT Competition in Chrome.",0,2.6],["vald","In the Chrome app, I will type \"Huawei ICT Competition\". Shall I do it?",0.55,4.75],["vald","Answer yes or no after the beep.",5.46,6.84],["you","Yes.",7.15,8.07],["vald","Typed \"Huawei ICT Competition\".",11.5,13.45],["vald","Sent \"Huawei ICT Competition\".",14.2,15.7],["vald","Do you want me to show the sites I found?",15.7,17.55],["you","Yes.",18.05,18.97],["vald","I found 2 options.",19.32,20.38],["vald","1, Huawei Enterprise: Academy delivers Huawei ICT technologies training, encourages",22.12,25.5],["vald","students to get Huawei certification.",25.5,29.17],["vald","2, Huawei: The Huawei ICT Competition is an annual global event designed for students.",29.63,34.64],["vald","Say the number to open, or no, after the beep.",35.0,37.52],["you","Two.",38.15,39.03],["vald","Tapped \"Huawei ICT Competition 2025—2026 Global Final\".",39.46,45.47],["you","Summarize this page.",46.3,47.92],["vald","Leave it with me.",49.88,50.8],["vald","The main subject is the Huawei ICT Competition 2026-2027.",52.42,57.89],["vald","It features various competitions with Grand Prizes from universities in China,",58.76,63.36],["vald","Egypt, Nigeria, Brazil, Singapore, and Algeria.",63.36,66.13],["vald","These competitions include Innovation, Programming, and Practice tracks in areas",66.89,71.35],["vald","like Computing, Cloud, and Network.",71.35,73.3],["vald","To hear everything, say read the content.",73.3,75.55]],"t2":[["vald","Sam Carter is calling you. They are not in your contacts.",0.94,3.93],["vald","Double-tap the screen to answer. Hold your finger on the screen to decline.",3.93,7.87],["you","Okay, I will answer.",8.8,10.44],["you","(double tap)",13.4,14.6],["vald","Answering. Hold your finger on the screen to hang up.",13.98,16.79],["you","Hello, Sam!",17.5,18.76],["you","(hold to hang up)",19.9,21.3],["vald","Hanging up.",21.58,22.11]],"t3":[["you","Fill in the form.",0.15,1.9],["vald","Leave it with me.",4.04,4.96],["vald","Form with 4 fields. For each field, say the value, skip, back or cancel.",6.13,10.94],["vald","Full name, empty.",10.94,11.97],["you","Alex Morgan.",14.2,15.72],["vald","Email, empty.",18.84,19.95],["you","alex.morgan@example.com",22.12,25.53],["vald","Phone number, empty.",28.4,29.46],["you","555 0100",31.63,35.26],["vald","City, empty.",37.74,38.56],["you","Springfield.",40.76,42.17],["vald","Full name: Alex Morgan. Email: alex.morgan@example.com. Phone number: 555 0100.",43.27,50.68],["vald","City: Springfield. Shall I tap Submit?",50.68,54.0],["you","Yes. Submit.",56.27,57.89],["vald","Tapped Submit.",58.57,59.31]]};
+var TASKS=[
+ {name:"Search and summarize",key:"t1",char:"char1",text:"Vald types the search after a spoken yes, reads the results, opens one and summarizes the page. Recorded on a real phone."},
+ {name:"Answer a call",key:"t2",char:"char2",text:"A simulated incoming call. Vald says who is ringing. A double tap answers, holding the screen hangs up."},
+ {name:"Fill in a form",key:"t3",char:"char3",text:"Vald reads each field, listens to the answer, reads everything back and only submits after a spoken yes. The data is fictional."}
+];
+var $=function(i){return document.getElementById(i)};
+var clip=$("clip"),play=$("play"),task=0,cues=[];
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function label(){play.textContent=clip.paused?"Play":"Pause";play.setAttribute("aria-pressed",clip.paused)}
+function tick(){
+  var t=clip.currentTime,y=null,v=null;
+  for(var i=0;i<cues.length;i++){var c=cues[i];if(t>=c[2]-0.05&&t<=c[3]+0.45){if(c[0]==="you")y=c;else v=c}}
+  put("bubYou","txtYou",y);put("bubVald","txtVald",v);
+}
+function put(b,s,c){var el=$(b);if(!c){if(!el.hidden)el.hidden=true;return}
+  var sp=$(s);if(sp.textContent!==c[1])sp.textContent=c[1];if(el.hidden)el.hidden=false}
+function select(i){
+  task=i;var t=TASKS[i];cues=CUES[t.key];
+  [].forEach.call($("tabs").children,function(b,j){b.setAttribute("aria-selected",j===i)});
+  $("charImg").src="img/"+t.char+".webp";
+  clip.poster="media/"+t.key+".jpg";clip.src="media/"+t.key+".mp4";clip.load();
+  $("stage").textContent=t.text;$("bubYou").hidden=true;$("bubVald").hidden=true;
+  if(!reduce){var p=clip.play();if(p&&p.catch)p.catch(function(){})}
+  setTimeout(label,60);
+}
+TASKS.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=x.name;b.onclick=function(){select(i)};$("tabs").appendChild(b)});
+play.onclick=function(){if(clip.paused)clip.play();else clip.pause();label()};
+clip.addEventListener("play",label);clip.addEventListener("pause",label);
+clip.addEventListener("timeupdate",tick);clip.addEventListener("seeked",tick);
+select(0);
+/* The demo video is optional: it shows when the file is deployed next to the page. */
+fetch("media/vald-demo.mp4",{method:"HEAD"}).then(function(r){if(r.ok){$("demoVideo").src="media/vald-demo.mp4";$("watch").hidden=false}}).catch(function(){});
+})();
+
+</script>
+</body>
+</html>
