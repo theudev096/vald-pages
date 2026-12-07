@@ -104,11 +104,16 @@ section{padding:var(--space) 0}
 .bub[hidden]{display:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.panel{justify-self:center}}
 @media(max-width:600px){
-  .panel{display:flex;flex-direction:column}
-  .bubbles{display:flex;flex-direction:column;gap:.6rem;padding:1rem 1rem 0;min-height:9.5rem}
-  .bub{position:static;max-width:100%;width:auto}
+  .panel{display:flex;flex-direction:column;width:100%}
+  /* Fixed-height conversation: the two bubbles never shift the picture or cover each other */
+  .bubbles{display:flex;flex-direction:column;gap:.5rem;padding:.9rem .9rem 0;height:13rem;overflow:hidden}
+  .bub{position:static;width:auto;max-width:88%;font-size:.875rem;line-height:1.35;padding:.5rem .75rem .55rem}
   .bub::after{display:none}
-  .pic{margin-top:.5em}
+  .bub span{-webkit-line-clamp:3}
+  .bub.you{align-self:flex-start}
+  .bub.vald{align-self:flex-end}
+  .pic{margin-top:0}
+}
 }
 .stagebg{background:var(--green-soft);border-radius:1.75rem;aspect-ratio:600/745;overflow:hidden;margin-bottom:1.25rem;display:flex;align-items:flex-end}
 .stagebg img{width:100%;height:auto;display:block}
